@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style></head><body><title>Front Door</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A finder for personal projects, like a launcher or start page. You type what you need in plain words and it shows the right tool with a link, then every project in groups: tools that save time, practice, and fun. Yellow page with a very large search box and black text.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--f:"Archivo";--bg:light-dark(#fff,#14110a);--ink:light-dark(#14110a,#fff6d6);--mute:light-dark(#5c553f,#c3b78f);--line:light-dark(#e8e2cd,#3d3620);--field:light-dark(#fff,#14110a);--focus:light-dark(#0b57d0,#9cc2ff);--rad:12px}
+*{box-sizing:border-box;min-width:0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f),system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}h1{font-size:clamp(30px,4.4vw,46px);line-height:1.03;font-weight:800;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.12;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}h3{font-size:17px;font-weight:700;margin:0 0 8px}p{margin:0 0 10px;max-width:68ch}
+.mute{color:var(--mute)}.num{font-variant-numeric:tabular-nums}
+button,select,input[type=number],input[type=text],textarea{font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--ink);border-radius:var(--rad,6px);min-height:44px;padding:8px 14px}
+button{cursor:pointer;font-weight:600}button:hover:not(:disabled){outline:1.5px solid var(--ink)}button:disabled{opacity:.45;cursor:default}button.main{background:var(--ink);color:var(--bg)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+details{border-top:1.5px solid var(--ink);padding-block:4px}details:last-of-type{border-bottom:1.5px solid var(--ink)}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::after{content:"+";margin-left:auto;font-size:22px}details[open] summary::after{content:"−"}
+.bar{display:grid;grid-template-columns:minmax(0,10.5em) 1fr auto;gap:10px;align-items:center;margin:9px 0;font-size:15px}.bar i{display:block;height:16px;background:var(--line);border-radius:3px;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.z{background:#ffd21f;color:#14110a;--ink:#14110a;--bg:#ffd21f;--field:#fff;--mute:#4d4416;--focus:#0b57d0;--line:#b8930a;color-scheme:light}#q{width:100%;font-size:clamp(20px,3vw,30px);font-weight:700;padding:16px 20px;border:3px solid #14110a;border-radius:16px;min-height:66px;margin-top:8px}.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ex button{font-size:15px;font-weight:600;background:none}
+#r{display:grid;gap:10px;margin-top:20px}.h{background:#14110a;color:#fff6d6;border-radius:16px;padding:18px 20px;display:grid;gap:4px 18px;grid-template-columns:minmax(0,1fr) auto;align-items:center;--ink:#fff6d6;--bg:#14110a;--field:#14110a;--focus:#ffd21f}.h b{font-size:26px;line-height:1.15}.h p{margin:0}.h .o{grid-row:1/3;grid-column:2;display:grid;gap:8px}.h:not(:first-child){background:#fff;color:#14110a;--ink:#14110a;--bg:#fff;--field:#fff;--focus:#0b57d0}.h:not(:first-child) b{font-size:20px}
+a.go{display:grid;place-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#ffd21f;color:#14110a;font-weight:800;text-decoration:none}.h:not(:first-child) a.go{background:#14110a;color:#fff}.path{font-size:14px;grid-column:1/-1;overflow-wrap:anywhere}.li{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 0;align-items:center}.li a{color:inherit;font-weight:800;font-size:18px;display:inline-block;padding:4px 0}.li b{font-size:18px}.li p{margin:0;font-size:15px}.li small{font-size:13px;color:var(--mute);grid-column:1/-1;overflow-wrap:anywhere}.li button{font-size:14px;min-height:44px;padding:4px 12px}
+@media(max-width:560px){.h{grid-template-columns:minmax(0,1fr)}.h .o{grid-row:auto;grid-column:1;margin-top:8px}}
+</style>
+<main><section class="band z"><div class="in"><h1>Front Door</h1><label for="q" style="font-size:18px">What do you need?</label><input type="search" id="q" autocomplete="off" placeholder="my pdf is too big" enterkeyhint="search"><div class="ex" id="ex"></div><div id="r" aria-live="polite"></div></div></section>
+<section class="band"><div class="in two"><div><h2>Saves you time</h2><div id="k1"></div></div><div><h2>Practice</h2><div id="k2"></div><h2 style="margin-top:32px">Fun and company</h2><div id="k3"></div><p class="mute" style="font-size:14px;margin-top:20px">Anything with a file path runs on the laptop. This page can't start those for you, so copy the path and paste it into the File Explorer address bar.</p></div></div></section></main>
+<script>
+{
+// kind: 1 saves time, 2 practice, 3 fun or background. go: page id, or a file on the laptop.
+const L=[
+['Flatbed',1,'Scan paper with your phone into a clean PDF','NTJCUR1Dvi5DPsZUkt7t5Y','','scan scanner scanning document notes page paper camera photo of notes pdf assignment handwritten receipt id card aadhaar form submit camscanner straighten shadow convert picture to pdf notebook lab record'],
+['Squeeze',1,'Get a photo, signature or PDF under a size limit','PGZGdpopj4JippdjYBgH5i','','compress shrink reduce size kb mb limit file too big too large upload form application exam portal signature passport photo resize smaller pdf jpg jpeg join merge photos'],
+['Pocket',1,'Move text, links and files between phone and laptop','6hWZd2w5XRDQyP7sSAkXrm','','send transfer share phone to laptop to phone copy paste clipboard link file text move whatsapp myself otp note both devices sync'],
+['Seventy-Five',1,'Attendance: how many classes you can still skip','UTEmnPfUAjRuSJDdryQWhV','','attendance college class classes skip bunk miss leave percent percentage 75 subject lecture shortage holiday'],
+['Hisaab',1,'Split bills with friends','ETMhW5sjbaXgrNrvz2As2B','','split bill bills money friends trip dinner owe owes share expense expenses settle upi pay rent flat splitwise who pays'],
+['Dead Air',1,'Check a recording for silence, clipping and loudness','KRY9tPrBj33gm4KdJTewv6','C:\\The_5_Seas\\dead-air\\Dead-Air.html','video audio recording silence silent gaps cut loud loudness volume mic clipping youtube edit resolve pause sound quiet check before upload'],
+['Cue',1,'Teleprompter that follows your voice speed','FLSAZBTk8WUJaKvK3MFZjn','','teleprompter script read lines camera record recording video speak presentation speech reading scroll'],
+['Good Eye',1,'See how your thumbnail looks at real sizes, and train your eye','9eQhJ8CJT1ZrZh9zisCFDM','C:\\The_5_Seas\\good-eye\\Good-Eye.html','thumbnail youtube design colour color font compare look small size ui eye spacing contrast alignment'],
+['Weigh-In',1,'Check a 3D model before it goes into a game or avatar','UpH4RpceYBHThfCemGUGrN','','3d model glb vrm avatar vtuber polygons triangles heavy textures game check size blender tripo optimise optimize'],
+['Too Good',1,'Find out if a trading backtest is just luck','8KQSCQBcT9FtvGjGnbx6aS','','backtest trading strategy overfit overfitting luck sharpe real profit result trust algo check too good to be true returns'],
+['Leaky',1,'Learn to spot security holes in code','AsfXYPf7jnPvFzYaepdE9H','','security secure hack hacked hole vulnerability leak password sql injection xss code review safe website attack',2],
+['Ruko',1,'Scam practice for your parents, in English or Hindi','5YgWJwhsLykJguFJd8mQm7','','scam fraud parents mom dad mummy papa family phishing upi otp call fake message bank kyc digital arrest safe hindi'],
+['Git Rescue',1,'Undo a git mistake safely','NNnov18LPsgqSHCWS4fRDZ','','git undo mistake lost commit deleted branch reset merge conflict push force rebase detached head recover restore github stash messed up'],
+['Blind Replay',2,'Practise trading on hidden charts','RKSCcDwbDE4ASzFBhMoCu7','C:\\The_5_Seas\\blind-replay\\Blind-Replay.html','trading trade practice chart charts candles stock stocks forex paper money replay journal discipline'],
+['Break It',2,'Find the input that breaks the code','VLkqD1YQquCf7CayzzFMeR','C:\\The_5_Seas\\break-it\\Break-It.html','codeforces bug bugs hack test case edge case competitive programming wrong answer counterexample debugging algorithm'],
+['Cold Case',2,'Learn SQL by solving cases','EWeFdRL9cSQZouqpE9aozN','C:\\The_5_Seas\\cold-case\\Cold-Case.html','sql database query queries join dbms detective mystery interview select group by table'],
+['Napkin',2,'Quick maths for system design interviews','PSVZXJbMQc5NpXZiL9tiA3','C:\\The_5_Seas\\napkin\\Napkin.html','system design interview estimate estimation qps storage servers bandwidth scale back of envelope capacity'],
+['Split Brain',2,'Break a Raft cluster and watch it recover','MqA5WM8vPZ87WQtnzjHwL1','C:\\The_5_Seas\\split-brain\\Split-Brain.html','raft consensus leader election distributed systems raftkv replication log cluster nodes interview'],
+['Interleave',2,'See threads go wrong, one step at a time','RZdcsmmZ3LScVeZMi5xE74','','threads thread concurrency race condition deadlock mutex lock parallel operating system os semaphore synchronisation'],
+['Full Batch',2,'Run an LLM server and keep it fast','31MQZYfbPwAq2AnTAeK8gC','','llm serving inference batching gpu kv cache tokens scheduler servellm latency throughput ai model server'],
+['Dead Link',2,'Find what is broken in a network','Etbt3ePpHqoW7Bqsk4mgtY','','network networking internet wifi working connection dns ping traceroute router ip tcp subnet gateway cn computer networks fault'],
+['Gut Check',2,'Train your feel for probability','DtDw7CRY87McbQQgPfMikK','','probability odds chance chances maths math statistics expected value dice quant puzzle interview bayes'],
+['Dry Run',2,'Practise a stream with a pretend chat','UmD1F8eRyXmrUUPfZZD43X','','stream streaming live twitch chat practice viewers obs nervous talk melvi'],
+['Juice',2,'Make a game feel good, with Godot scripts to copy','9UvVtBqvLjYbAkAaDxtTq1','','game feel godot jump screen shake hitstop juice gamedev feedback impact breach polish script'],
+['Page Reader',1,'Reads a web page aloud','','C:\\The_5_Seas\\page-reader','read aloud web page article listen voice text to speech website tired eyes'],
+['Video Transcriber',1,'Subtitles, transcript and summary of a video','','C:\\The_5_Seas\\video-transcriber','subtitles subtitle captions transcript transcribe video summary summarise lecture audio to text srt words'],
+['Day Planner',1,'Fits your tasks into the free time you have','','C:\\The_5_Seas\\day-planner\\run.bat','plan day schedule tasks time calendar today timetable study plan free time organise'],
+['Autopilot',1,'Does the boring laptop chores by itself','','C:\\The_5_Seas\\autopilot\\run.bat','clean downloads messy organise files folder chores automatic laptop storage tidy automate disk drive space sort delete junk'],
+['Undo Button',1,'Take back any file change','','C:\\The_5_Seas\\undo-button','undo deleted file files mistake accidentally recover restore overwrite overwritten old version lost work bring back change document folder'],
+['Push Button',1,'Pushes all your projects to GitHub in one click','','C:\\The_5_Seas\\push-button\\PUSH.bat','push github upload code backup commit all projects repo'],
+['Project Memory',1,'Search everything you have made','','Ctrl + Alt + M on the laptop','search find old project code where file chat remember everything notes lookup'],
+['Night Shift',1,'Runs heavy jobs while you sleep','','C:\\The_5_Seas\\night-shift','overnight night heavy render long job sleep queue shutdown while i sleep'],
+['Quick Launcher',1,'Open your apps from a small widget','','C:\\The_5_Seas\\launcher\\run.bat','launch open app apps shortcut widget desktop start program quickly'],
+['Keeper',1,'Keeps your apps running and frees room when you game or record','','C:\\The_5_Seas\\keeper\\run.bat','lag lagging slow slowing gaming games ram memory cpu fps close background apps crash restart running performance'],
+['Magic Box',1,'Your parents speak, it writes and sends the email','','C:\\The_5_Seas\\magic-box','parents email mail speak voice write send mom dad hindi dictate'],
+['Terminal Dive',1,'Turns a boring download into something to watch','','C:\\The_5_Seas\\terminal-dive','terminal download install waiting pip npm progress bored',3],
+['Video Builder',1,'Write a video as a text file and it makes it','','C:\\The_5_Seas\\video-builder','make video create edit editing text youtube generate animation automatic build'],
+['Streaming Mate',3,'Melvi, your stream overlay','','C:\\The_5_Seas\\streaming-mate','melvi overlay stream obs avatar vtuber character companion live'],
+['Alcom Mate',3,'Desktop companion that takes voice commands','','C:\\The_5_Seas\\alcom-mate','alcom companion desktop voice command assistant mate character talk'],
+['Whiteboard',1,'Draw together on the laptop and Android','','C:\\The_5_Seas\\whiteboard','draw drawing whiteboard sketch diagram board android tablet pen write explain'],
+['Explain Back',2,'Ten questions a day on your own projects','','C:\\The_5_Seas\\explain-back','interview questions projects explain resume prepare practice viva daily answer'],
+['Codeforces Practice',2,'Your problem practice','','C:\\The_5_Seas\\codeforces-practice\\run.bat','codeforces problem problems rating competitive programming dsa practice solve contest leetcode'],
+['Abyssal System',3,'To-dos that level you up','','C:\\The_5_Seas\\abyssal-system','todo to do list habit habits level game quests motivation tasks solo leveling xp'],
+['Algo Engine',2,'Runs trading strategies with pretend money','','C:\\The_5_Seas\\algo-engine\\Algo Engine.bat','algo trading engine strategy paper money bot automatic automated trades'],
+['Claude Usage',1,'Shows how much Claude you have left','','C:\\The_5_Seas\\claude-usage-widget','claude usage limit left tokens remaining widget meter quota reset'],
+].map(([n,k,d,id,path,w,k2])=>({n,k:k2||k,d,url:id&&'https://claude.ai/artifact/'+id,path,w}));
+const STOP=new Set('i me my a an the is are am was to of for in on at and or it its this that with want need how do does can could should would have has get got make please help something app tool which what when where one some any just now be from into under than there his her you your want wanna gotta brother give show open use using project thing up before very really so if will by about like without not all go too made make making'.split(' '));
+const WEAK=new Set('practic practise practis work keep laptop phone file code full assignment'.split(' ')); const stem=s=>s.replace(/(ings?|ers?|ed|es|s|ly|e)$/,'')||s, near=(a,b)=>{ if(Math.abs(a.length-b.length)>1||a.length<5||a[0]!==b[0]) return false; let i=0,j=0,e=0; while(i<a.length&&j<b.length){ if(a[i]===b[j]){ i++; j++; continue; } if(++e>1){ if(e===2&&a[i]===b[j-1]&&a[i-1]===b[j]){ i++; j++; continue; } return false; } if(a.length>b.length) i++; else if(b.length>a.length) j++; else{ i++; j++; } } return true; };
+const words=s=>s.toLowerCase().replace(/(\d)\s*(kb|mb)\b/g,'$1 $2').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+L.forEach(p=>{ p.m=new Map(); const add=(t,v)=>words(t).forEach(x=>{ if(STOP.has(x)) return; const s=stem(x); p.m.set(s,Math.max(p.m.get(s)||0,v)); }); add(p.w,1); add(p.d,1.2); add(p.n,2.2); }); const DF=new Map(); L.forEach(p=>p.m.forEach((_,k)=>DF.set(k,(DF.get(k)||0)+1)));
+// Rare words count for more: "attendance" says more than "video"
+function find(q){ const T=[...new Set(words(q).filter(x=>!STOP.has(x)).map(stem))]; if(!T.length) return[]; return L.map(p=>{ let s=0,hit=0; T.forEach((t,i)=>{ let b=0; for(const[k,v] of p.m){ const g=k===t?1:(t.length>2&&(i===T.length-1||t.length>4)&&k.startsWith(t))?.7:near(k,t)?.6:0; if(g) b=Math.max(b,g*v*Math.log(1+L.length/DF.get(k))); } if(b){ s+=b*(WEAK.has(t)?.3:1); hit++; } }); return{p,s:s*(.55+.45*hit/T.length)*(p.k===1?1.08:1)}; }).filter(x=>x.s>.5).sort((a,b)=>b.s-a.s).filter((x,i,a)=>x.s>a[0].s*.42).slice(0,5).map(x=>x.p); }
+
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), KEY='front-door'; let R=[]; try{R=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{} if(!Array.isArray(R)) R=[];
+const link=(p,c)=>`<a ${c?`class="${c}"`:''} href="${p.url}" target="_blank" rel="noopener" data-n="${esc(p.n)}">${c?'Open':esc(p.n)}</a>`, copy=p=>p.path.startsWith('C:')?`<button data-c="${esc(p.path)}">Copy path</button>`:'';
+const card=p=>`<div class="h"><b>${esc(p.n)}</b><div class="o">${p.url?link(p,'go'):copy(p)}</div><p>${esc(p.d)}</p>${!p.url?`<span class="path">${esc(p.path)}</span>`:''}</div>`, row=p=>`<div class="li"><div>${p.url?link(p):`<b>${esc(p.n)}</b>`}<p>${esc(p.d)}</p></div>${p.url?'':copy(p)}${p.url?'':`<small>${esc(p.path)}</small>`}</div>`;
+for(const k of[1,2,3]) $('k'+k).innerHTML=L.filter(p=>p.k===k).map(row).join('');
+const EX=['scan my notes','photo must be under 50 KB','send a link to my laptop','can I skip a class','split the dinner bill']; function chips(){ const a=R.map(n=>L.find(p=>p.n===n)).filter(Boolean).slice(0,5); $('ex').innerHTML=a.map(p=>`<button data-q="${esc(p.n)}">${esc(p.n)}</button>`).join('')+EX.slice(0,Math.max(0,5-a.length)).map(x=>`<button data-q="${esc(x)}">${esc(x)}</button>`).join(''); }
+function show(){ const q=$('q').value.trim(), F=q?find(q):[]; $('r').innerHTML=!q?'':F.length?F.map(card).join(''):'<p style="font-weight:600">Nothing here does that yet. Ask Claude to make it.</p>'; } $('q').oninput=show; $('q').onkeydown=e=>{ if(e.key==='Enter') $('r').querySelector('a,button')?.focus(); };
+$('ex').onclick=e=>{ const b=e.target.closest('[data-q]'); if(b){ $('q').value=b.dataset.q; show(); } }; addEventListener('click',async e=>{ const a=e.target.closest('a[data-n]'),b=e.target.closest('[data-c]'); if(a){ R=[a.dataset.n,...R.filter(x=>x!==a.dataset.n)].slice(0,5); try{localStorage.setItem(KEY,JSON.stringify(R))}catch{} setTimeout(chips,300); } if(b){ try{ await navigator.clipboard.writeText(b.dataset.c); b.textContent='Copied'; }catch{ b.textContent='Select it by hand'; } setTimeout(()=>{ b.textContent='Copy path'; },2000); } });
+chips(); if(matchMedia('(pointer:fine)').matches) $('q').focus();
+}
+</script>
+</body></html>
